@@ -1,0 +1,64 @@
+name: Deploy Demo Page
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "demo-pages"
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create demo page
+        run: |
+          mkdir -p demo
+          cat > demo/index.html << 'EOF'
+          <!DOCTYPE html>
+          <html lang="zh-CN">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>王炸智能选股系统 - 效果预览</title>
+            <meta http-equiv="refresh" content="0;url=../demo.html">
+          </head>
+          <body>
+            <p>Redirecting to demo page...</p>
+          </body>
+          </html>
+          EOF
+
+      - name: Copy demo page to root
+        run: |
+          cp -r . /tmp/site
+          cd /tmp/site
+          # Use the demo page as homepage
+          mkdir -p _site
+          cp src/web/demo/index.html _site/index.html
+          ls -la _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/site/_site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Output URL
+        run: echo "Demo page deployed to: ${{ steps.deployment.outputs.page_url }}"

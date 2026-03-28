@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Test
+.coverage
+htmlcov/
+.tox/
+
+# Project specific
+src/web/vue-app/node_modules/
+src/web/vue-app/dist/
+src/data/__pycache__/
+src/indicators/__pycache__/
+src/scanner/__pycache__/
+src/api/__pycache__/
+
+# Backup
+*.bak
+*.backup
+
+# Users data
+src/api/users.json
